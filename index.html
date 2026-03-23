@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Life Admin</title>
+    <meta name="description" content="A prototype personal life admin dashboard by 3bood." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">3bood Labs</p>
+          <h1>Life Admin</h1>
+          <p class="subtitle">A calm dashboard for the invisible maintenance work of life.</p>
+        </div>
+        <button id="addTaskBtn" class="btn primary">Add item</button>
+      </section>
+
+      <section class="top-grid">
+        <div class="card stat-card"><span>Urgent</span><strong id="urgentCount">0</strong></div>
+        <div class="card stat-card"><span>This week</span><strong id="weekCount">0</strong></div>
+        <div class="card stat-card"><span>Subscriptions</span><strong id="subCount">0</strong></div>
+        <div class="card stat-card"><span>Total monthly</span><strong id="monthlyTotal">$0</strong></div>
+      </section>
+
+      <section class="content-grid">
+        <div class="card composer">
+          <h2>New item</h2>
+          <div class="form-grid">
+            <input id="titleInput" type="text" placeholder="Pay internet bill" />
+            <select id="typeInput">
+              <option value="task">Task</option>
+              <option value="bill">Bill</option>
+              <option value="subscription">Subscription</option>
+              <option value="renewal">Renewal</option>
+            </select>
+            <input id="dateInput" type="date" />
+            <input id="amountInput" type="number" min="0" step="0.01" placeholder="Amount" />
+          </div>
+          <textarea id="notesInput" rows="3" placeholder="Notes"></textarea>
+          <button id="saveBtn" class="btn secondary full">Save item</button>
+        </div>
+
+        <div class="card list-card">
+          <div class="row-head">
+            <h2>Upcoming</h2>
+            <button id="resetBtn" class="btn ghost">Reset demo</button>
+          </div>
+          <div id="itemsList" class="items-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <template id="itemTemplate">
+      <div class="item-row">
+        <div>
+          <div class="item-top"><strong class="item-title"></strong><span class="badge item-type"></span></div>
+          <p class="item-notes"></p>
+        </div>
+        <div class="item-side">
+          <span class="item-date"></span>
+          <strong class="item-amount"></strong>
+          <button class="icon-btn remove-item" type="button">×</button>
+        </div>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
